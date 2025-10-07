@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quote Generator</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      background-color: #f3f4ff;
+      color: #333;
+      padding: 40px;
+    }
+    h1 {
+      color: #6c63ff;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 20px;
+      border-radius: 8px;
+      border: none;
+      background-color: #6c63ff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #5548e5;
+    }
+    .quote-box {
+      margin-top: 30px;
+      padding: 20px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .quote {
+      font-size: 18px;
+      font-style: italic;
+      color: #222;
+    }
+    .author {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #6c63ff;
+    }
+    a {
+      display: inline-block;
+      margin-top: 30px;
+      color: #6c63ff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>💬 Quote Generator</h1>
+  <p>Click the button to get inspired!</p>
+  <button onclick="generateQuote()">Generate Quote</button>
+
+  <div class="quote-box">
+    <div class="quote" id="quote">Click the button to see a quote!</div>
+    <div class="author" id="author"></div>
+  </div>
+
+  <a href="index.html">← Back to Home</a>
+
+  <script>
+    const quotes = [
+      { text: "Dream big, work hard, stay humble.", author: "Unknown" },
+      { text: "Success doesn’t just find you. You have to go out and get it.", author: "Unknown" },
+      { text: "Every day is a second chance.", author: "Anonymous" },
+      { text: "Don’t wait for opportunity. Create it.", author: "George Bernard Shaw" },
+      { text: "Believe in yourself and magic will happen.", author: "Johann Wolfgang" },
+      { text: "Make today amazing!", author: "Unknown" },
+      { text: "Life is short, smile while you still have teeth.", author: "Funny Quote" },
+      { text: "A day without laughter is a day wasted.", author: "Charlie Chaplin" },
+      { text: "The harder you work for something, the greater you’ll feel when you achieve it.", author: "Unknown" },
+      { text: "Be yourself; everyone else is already taken.", author: "Oscar Wilde" }
+    ];
+
+    function generateQuote() {
+      const random = Math.floor(Math.random() * quotes.length);
+      document.getElementById("quote").innerText = `"${quotes[random].text}"`;
+      document.getElementById("author").innerText = `— ${quotes[random].author}`;
+    }
+  </script>
+</body>
+</html>

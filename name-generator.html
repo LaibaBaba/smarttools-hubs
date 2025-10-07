@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Name Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #fff7f0;
+      color: #333;
+      padding: 40px;
+    }
+    h1 {
+      color: #e14b2b;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      background-color: #e14b2b;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #c93e22;
+    }
+    .result {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #111;
+      line-height: 1.6;
+    }
+    a {
+      display: inline-block;
+      margin-top: 30px;
+      color: #e14b2b;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>🤖 AI Name Generator</h1>
+  <p>Enter keywords related to your idea:</p>
+
+  <input type="text" id="keywords" placeholder="e.g. fashion, nature, tech">
+  <button onclick="generateNames()">Generate</button>
+
+  <div class="result" id="result"></div>
+
+  <a href="index.html">← Back to Home</a>
+
+  <script>
+    const wordEndings = ["ify", "sy", "ster", "verse", "ora", "flux", "zen", "gen", "nity", "onix", "scape", "ology", "ly"];
+    const connectors = ["", "-", "_", " "];
+
+    function generateNames() {
+      const input = document.getElementById("keywords").value.trim();
+      const resultDiv = document.getElementById("result");
+      if (!input) {
+        resultDiv.innerText = "Please enter some keywords!";
+        return;
+      }
+
+      const keywords = input.split(",").map(w => w.trim());
+      let names = [];
+
+      for (let i = 0; i < 5; i++) {
+        const base = keywords[Math.floor(Math.random() * keywords.length)];
+        const connector = connectors[Math.floor(Math.random() * connectors.length)];
+        const ending = wordEndings[Math.floor(Math.random() * wordEndings.length)];
+        const finalName = (base + connector + ending).replace(/\s+/g, '');
+        names.push(finalName.charAt(0).toUpperCase() + finalName.slice(1));
+      }
+
+      resultDiv.innerHTML = "✨ Generated Names:<br>" + names.join("<br>");
+    }
+  </script>
+</body>
+</html>

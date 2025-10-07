@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decision Maker Tool</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #eefdf2;
+      color: #333;
+      padding: 40px;
+    }
+    h1 {
+      color: #16a34a;
+    }
+    textarea, button {
+      padding: 10px;
+      margin: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      width: 80%;
+      max-width: 400px;
+    }
+    button {
+      background-color: #16a34a;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #128636;
+    }
+    .result {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 20px;
+      color: #111;
+    }
+    a {
+      display: inline-block;
+      margin-top: 30px;
+      color: #16a34a;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎯 Decision Maker</h1>
+  <p>Can't decide? Enter your options below (comma separated):</p>
+
+  <textarea id="options" rows="4" placeholder="e.g. Pizza, Burger, Pasta"></textarea>
+  <br>
+  <button onclick="makeDecision()">Make a Decision</button>
+
+  <div class="result" id="result"></div>
+
+  <a href="index.html">← Back to Home</a>
+
+  <script>
+    function makeDecision() {
+      const input = document.getElementById('options').value.trim();
+      const resultDiv = document.getElementById('result');
+
+      if (!input) {
+        resultDiv.innerText = 'Please enter some options!';
+        return;
+      }
+
+      const options = input.split(',').map(o => o.trim()).filter(o => o.length > 0);
+      const randomIndex = Math.floor(Math.random() * options.length);
+      const decision = options[randomIndex];
+
+      resultDiv.innerHTML = `✅ You should go with: <b>${decision}</b>!`;
+    }
+  </script>
+</body>
+</html>
